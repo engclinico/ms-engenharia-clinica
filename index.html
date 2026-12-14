@@ -5138,10 +5138,11 @@
   let ignorarProximoEnvio = false;
   let ultimoSnapshot = "";
 
-  function coletarLocalStorage() {
+function coletarLocalStorage() {
     const dados = {};
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
+      if (!k || k.startsWith("firebase:")) continue;
       dados[k] = localStorage.getItem(k);
     }
     return dados;
